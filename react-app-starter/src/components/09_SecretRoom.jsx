@@ -3,17 +3,17 @@ import { MessageContext } from "../context/messageContext/MessageContext"
 
 export default function SecretRoom() {
 
-    const { question, answer, handleAsnwer } = useContext(MessageContext);
+    const { question, answer, handleAnswer } = useContext(MessageContext);
 
     return (
-        <div className="flex flex-col justify-center items-center pt-10 bg-gray-500 w-[90%]">
+        <div className="flex flex-col justify-center items-center p-5 bg-gray-500 w-[90%]">
             <h1>SecretRoom</h1>
             <p className="text-purple-300">
                 Message for Secret Room:{""}
                 <span className="text-yellow-300">
                     {question ? `✅ ${question}` : "⌛ Waiting for a message..."}
                 </span>
-            </p>\
+            </p>
             <textarea
                 value={answer}
                 onChange={handleAnswer}

@@ -3,7 +3,7 @@ import Nook from "./08_Nook";
 export default function Gallery() {
     
     return (
-        <div className="flex flex-col justify-center items-center pt-10 bg-purple-800 w-[90%]">
+        <div className="flex flex-col justify-center items-center p-5 bg-purple-800 w-[90%]">
             <h1>Gallery</h1>
             <Nook/>
         </div>
