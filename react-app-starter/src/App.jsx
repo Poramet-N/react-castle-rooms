@@ -25,19 +25,19 @@ export default function App() {
         </span>
       </p>
 
-      <p className="text-green-300">
-        Reply from the Secret Room:{""}
-        <span className="text-sky-300">
-          {answer ? `✅ ${answer}` : "⌛ waiting for message..."}
-        </span>
-      </p>
-
       <textarea
         value={question}
         onClick={handleQuestion}
         className="bg-white text-black rounded-px-2 py-1"
         placeholder="Type your..."
       />
+
+      <p className="text-green-300">
+        Reply from the Secret Room:{""}
+        <span className="text-sky-300">
+          {answer ? `✅ ${answer}` : "⌛ waiting for message..."}
+        </span>
+      </p>
 
       <Castle question={question} answer={answer} handleAnswer={handleAnswer} />
     </div>
