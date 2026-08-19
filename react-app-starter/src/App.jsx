@@ -1,20 +1,10 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import Castle from "./components/01_Castle";
 
+import {MessageContext} from "./context//messageContext/MessageContext"
+
 export default function App() {
-  // declare React's state variable
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-
-  const handleQuestion = (e) => {
-    console.log(e);
-    setQuestion(e.target.value);
-  };
-
-  const handleAnswer = (e) => {
-    console.log(e);
-    setAnswer(e.target.value);
-  };
+  const {question, answer, handleQuestion} = useContext(MessageContext);
 
   return (
     <div className="flex flex-col justify-center items-center min-h-screen bg-gray-800 text-white pb-80 py-10 gap-y-4">
@@ -25,6 +15,13 @@ export default function App() {
         </span>
       </p>
 
+      <textarea
+        value={question}
+        onChange={handleQuestion}
+        className="bg-white text-black rounded-px-2 py-1"
+        placeholder="Type your..."
+      />
+
       <p className="text-green-300">
         Reply from the Secret Room:{""}
         <span className="text-sky-300">
@@ -32,14 +29,7 @@ export default function App() {
         </span>
       </p>
 
-      <textarea
-        value={question}
-        onClick={handleQuestion}
-        className="bg-white text-black rounded-px-2 py-1"
-        placeholder="Type your..."
-      />
-
-      <Castle question={question} answer={answer} handleAnswer={handleAnswer} />
+      <Castle />
     </div>
   );
 }
